@@ -26,8 +26,8 @@ export default function Obrigado() {
       </div>
       <ol className="flex flex-col gap-3">
         {passos.map((p) => (
-          <li key={p.n} className="flex gap-4 rounded-xl border border-line bg-surface p-4">
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-accent font-mono font-bold text-on-accent">
+          <li key={p.n} className="flex gap-4 cartao p-4">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-lg botao-primario font-mono font-bold text-on-accent">
               {p.n}
             </span>
             <span className="flex flex-col gap-0.5">
@@ -37,7 +37,7 @@ export default function Obrigado() {
           </li>
         ))}
       </ol>
-      <Link href="/entrar" className="flex h-14 items-center justify-center rounded-xl bg-accent text-base font-bold text-on-accent">
+      <Link href="/entrar" className="flex h-14 items-center justify-center rounded-2xl botao-primario text-base font-bold text-on-accent">
         Entrar no Trilho
       </Link>
       <p className="text-center text-sm leading-relaxed text-text-2">

@@ -57,7 +57,7 @@ export function RevisaoForm({
                   aria-pressed={d.decisao === o.valor}
                   onClick={() => mudar({ decisao: o.valor })}
                   className={`h-11 cursor-pointer rounded-[10px] border text-sm font-semibold ${
-                    d.decisao === o.valor ? "border-accent bg-accent text-on-accent" : "border-line bg-bg text-text"
+                    d.decisao === o.valor ? "border-transparent botao-primario" : "border-transparent botao-secundario text-text"
                   }`}
                 >
                   {o.rotulo}
@@ -86,7 +86,7 @@ export function RevisaoForm({
         onClick={salvar}
         disabled={!pronta || salvando}
         className={`h-14 rounded-xl text-base font-bold ${
-          pronta ? "cursor-pointer bg-accent text-on-accent" : "cursor-not-allowed bg-track text-text-2"
+          pronta ? "botao-primario cursor-pointer" : "trilho-fundo cursor-not-allowed text-text-2"
         }`}
       >
         {salvando ? "Salvando…" : pronta ? "Salvar revisão" : "Revise cada hábito"}

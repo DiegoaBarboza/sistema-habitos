@@ -1,7 +1,7 @@
 // Peças visuais compartilhadas pelos exercícios.
 
 export const classeCampo =
-  "h-12 w-full min-w-0 rounded-[10px] border border-line bg-input px-3 text-[15px] outline-none placeholder:text-text-2/70 focus:border-accent";
+  "h-12 w-full min-w-0 rounded-xl campo px-3 text-[15px] outline-none placeholder:text-text-2/70 focus:border-accent";
 
 export function Campo({
   id,
@@ -40,7 +40,7 @@ export function Campo({
 
 export function Cartao({ children, titulo }: { children: React.ReactNode; titulo?: string }) {
   return (
-    <div className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-4">
+    <div className="flex flex-col gap-3 cartao p-4">
       {titulo && <h3 className="text-[15px] font-bold">{titulo}</h3>}
       {children}
     </div>
@@ -83,8 +83,8 @@ export function Opcao({
       type="button"
       aria-pressed={ativa}
       onClick={aoEscolher}
-      className={`flex min-h-[52px] w-full cursor-pointer items-center gap-3 rounded-xl border bg-surface px-3.5 py-2.5 text-left text-[15px] font-medium ${
-        ativa ? "border-accent" : "border-line"
+      className={`pressionavel flex min-h-[52px] w-full cursor-pointer items-center gap-3 px-3.5 py-2.5 text-left text-[15px] font-medium ${
+        ativa ? "cartao cartao-ativo" : "cartao"
       }`}
     >
       <span
@@ -102,8 +102,8 @@ export function Chip({ ativo, aoAlternar, children }: { ativo: boolean; aoAltern
       type="button"
       aria-pressed={ativo}
       onClick={aoAlternar}
-      className={`min-h-11 cursor-pointer rounded-[10px] border px-3 py-2 text-left text-sm font-medium ${
-        ativo ? "border-accent bg-accent text-on-accent" : "border-line bg-surface text-text"
+      className={`pressionavel min-h-11 cursor-pointer rounded-xl px-3 py-2 text-left text-sm font-medium ${
+        ativo ? "botao-primario" : "botao-secundario text-text"
       }`}
     >
       {children}

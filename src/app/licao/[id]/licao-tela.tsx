@@ -121,12 +121,12 @@ export function LicaoTela({ licao, respostasIniciais, iniciada, concluida: jaCon
 
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-[480px] flex-col">
-      <header className="sticky top-0 z-10 flex flex-col gap-3 border-b border-line bg-nav px-5 pt-4 pb-3.5">
+      <header className="vidro sticky top-0 z-10 flex flex-col gap-3 rounded-b-[26px] border-t-0 px-5 pt-4 pb-3.5 shadow-[0_14px_30px_-18px_rgb(0_0_0/0.5)]">
         <div className="flex items-center gap-3">
           <Link
             href="/semanas"
             aria-label="Voltar para Semanas"
-            className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-line"
+            className="botao-secundario flex size-11 shrink-0 items-center justify-center rounded-2xl"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M15 6l-6 6 6 6" />
@@ -142,14 +142,14 @@ export function LicaoTela({ licao, respostasIniciais, iniciada, concluida: jaCon
         <ol className="grid grid-cols-3 gap-1.5" aria-label="Etapas da lição">
           {["Entenda", "Faça", "Compromisso"].map((nome, i) => (
             <li key={nome} className="flex flex-col gap-1">
-              <span className={`h-1 rounded-sm ${barras[i] ? "bg-accent" : "bg-track"}`} />
+              <span className={`h-1.5 rounded-full ${barras[i] ? "barra-acento" : "trilho-fundo"}`} />
               <span className="text-[11px] text-text-2">{nome}</span>
             </li>
           ))}
         </ol>
       </header>
 
-      <main className="flex flex-col gap-[26px] px-5 pt-6 pb-8">
+      <main className="entrada flex flex-col gap-[26px] px-5 pt-6 pb-8">
         <section className="flex flex-col gap-3.5" aria-labelledby="entenda">
           <span className="font-mono text-xs tracking-[0.08em] text-accent">01 · ENTENDA</span>
           <h2 id="entenda" className="text-2xl leading-tight font-bold">
@@ -158,7 +158,7 @@ export function LicaoTela({ licao, respostasIniciais, iniciada, concluida: jaCon
           {entenda.paragrafos.map((p, i) => (
             <ParagrafoEntenda key={i} texto={p} />
           ))}
-          <div className="flex gap-3 rounded-xl border border-line bg-surface px-4 py-3.5">
+          <div className="flex gap-3 cartao cartao-ativo px-4 py-4">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mt-px shrink-0" aria-hidden="true">
               <circle cx="12" cy="12" r="9" />
               <path d="M12 8v5M12 16h.01" />
@@ -202,7 +202,7 @@ export function LicaoTela({ licao, respostasIniciais, iniciada, concluida: jaCon
         {sucesso ? (
           <Link
             href={tipo === "contrato_revisao" ? "/concluido" : "/hoje"}
-            className="flex h-14 items-center justify-center rounded-xl bg-success text-base font-bold text-on-accent"
+            className="flex h-14 items-center justify-center rounded-2xl botao-primario text-base font-bold text-on-accent"
           >
             {tipo === "contrato_revisao" ? "Lição concluída · ver resumo do módulo" : "Lição concluída · voltar para Hoje"}
           </Link>
@@ -211,8 +211,8 @@ export function LicaoTela({ licao, respostasIniciais, iniciada, concluida: jaCon
             type="button"
             onClick={concluir}
             disabled={!pronta || concluindo}
-            className={`h-14 rounded-xl text-base font-bold ${
-              pronta ? "cursor-pointer bg-accent text-on-accent" : "cursor-not-allowed bg-track text-text-2"
+            className={`h-14 rounded-2xl text-base font-bold ${
+              pronta ? "botao-primario cursor-pointer" : "trilho-fundo cursor-not-allowed text-text-2"
             }`}
           >
             {concluindo ? "Concluindo…" : pronta ? "Concluir lição" : ROTULO_PENDENTE[tipo]}
@@ -238,7 +238,7 @@ function ParagrafoEntenda({ texto }: { texto: string }) {
   if (texto.startsWith(">")) {
     const { texto: citacao, credito } = lerCitacao(texto);
     return (
-      <figure className="flex flex-col gap-2 border-l-4 border-accent py-1 pl-4">
+      <figure className="relative flex flex-col gap-2 overflow-hidden cartao py-4 pr-4 pl-5 before:absolute before:inset-y-3 before:left-0 before:w-1 before:rounded-r-full before:bg-[image:var(--acento-grad)]">
         <blockquote className="text-xl leading-snug font-semibold">
           <TextoMd texto={citacao} />
         </blockquote>

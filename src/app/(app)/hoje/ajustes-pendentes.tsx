@@ -10,7 +10,7 @@ export function AjustesPendentes({ ajustes }: { ajustes: Ajuste[] }) {
   if (!lista.length) return null;
 
   return (
-    <details className="rounded-xl border border-line bg-surface px-4 py-3">
+    <details className="cartao px-4 py-3">
       <summary className="min-h-6 cursor-pointer text-[15px] font-semibold">
         {lista.length} {lista.length === 1 ? "ajuste de ambiente pendente" : "ajustes de ambiente pendentes"}
       </summary>

@@ -18,7 +18,7 @@ export default async function Perfil() {
       <h1 className="text-[28px] font-bold">Perfil</h1>
 
       <div className="flex items-center gap-3.5">
-        <div className="flex size-14 items-center justify-center rounded-2xl bg-accent text-xl font-bold text-on-accent">
+        <div className="botao-primario flex size-14 items-center justify-center rounded-2xl text-xl font-bold">
           {iniciais(perfil.nome, email)}
         </div>
         <div className="flex min-w-0 flex-col gap-0.5">
@@ -39,7 +39,7 @@ export default async function Perfil() {
         <h2 id="rotulo-modulos" className="rotulo">
           Meus módulos
         </h2>
-        <ul className="rounded-xl border border-line bg-surface">
+        <ul className="cartao">
           {meusModulos.map((m) => {
             const liberado = modulosLiberados.includes(m.id);
             return (
@@ -58,7 +58,7 @@ export default async function Perfil() {
         <h2 id="rotulo-conta" className="rotulo">
           Conta
         </h2>
-        <div className="rounded-xl border border-line bg-surface">
+        <div className="cartao">
           {admin && (
             <Link href="/admin" className="flex flex-col gap-0.5 border-b border-line px-4 py-3.5">
               <span className="text-[15px] font-semibold">Painel de vendas</span>

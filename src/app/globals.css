@@ -18,6 +18,26 @@
   --nav: #171c1b;
   --input: #171c1b;
   --track: #333c3a;
+
+  /* Profundidade (redesign "profundidade"): fundo em camadas, cartões elevados, campos rebaixados. */
+  --bg-fundo:
+    radial-gradient(900px 520px at 0% -8%, rgb(58 212 140 / 0.13), transparent 62%),
+    radial-gradient(700px 480px at 110% 4%, rgb(58 212 160 / 0.07), transparent 60%),
+    linear-gradient(180deg, #1c2322 0%, #141a19 100%);
+  --cartao-fundo: linear-gradient(180deg, rgb(255 255 255 / 0.055) 0%, rgb(255 255 255 / 0.018) 100%), #1f2625;
+  --cartao-borda: rgb(255 255 255 / 0.075);
+  --cartao-sombra:
+    inset 0 1px 0 rgb(255 255 255 / 0.06), 0 1px 2px rgb(0 0 0 / 0.45), 0 14px 32px -14px rgb(0 0 0 / 0.75);
+  --cartao-sombra-alta:
+    inset 0 1px 0 rgb(255 255 255 / 0.08), 0 2px 4px rgb(0 0 0 / 0.4), 0 24px 48px -18px rgb(0 0 0 / 0.85);
+  --campo-fundo: #121716;
+  --campo-sombra: inset 0 2px 5px rgb(0 0 0 / 0.5), inset 0 0 0 1px rgb(255 255 255 / 0.05), 0 1px 0 rgb(255 255 255 / 0.04);
+  --acento-grad: linear-gradient(135deg, #5ee3a4 0%, #3ad48c 45%, #22b47a 100%);
+  --acento-brilho: 0 0 0 1px rgb(58 212 140 / 0.45), 0 10px 30px -10px rgb(58 212 140 / 0.6);
+  --acento-halo: 0 0 18px rgb(58 212 140 / 0.45);
+  --acento-halo-icone: 0 0 6px rgb(58 212 140 / 0.6);
+  --vidro: rgb(20 25 24 / 0.9);
+  --vidro-borda: rgb(255 255 255 / 0.09);
 }
 
 [data-theme="light"] {
@@ -35,6 +55,25 @@
   --nav: #ffffff;
   --input: #ffffff;
   --track: #d3dcd8;
+
+  --bg-fundo:
+    radial-gradient(900px 520px at 0% -8%, rgb(14 116 68 / 0.09), transparent 62%),
+    radial-gradient(700px 480px at 110% 4%, rgb(14 116 68 / 0.05), transparent 60%),
+    linear-gradient(180deg, #f3f6f4 0%, #e9eee9 100%);
+  --cartao-fundo: linear-gradient(180deg, #ffffff 0%, #fbfcfb 100%);
+  --cartao-borda: rgb(19 26 23 / 0.07);
+  --cartao-sombra:
+    inset 0 1px 0 #ffffff, 0 1px 2px rgb(19 26 23 / 0.06), 0 12px 28px -14px rgb(19 26 23 / 0.22);
+  --cartao-sombra-alta:
+    inset 0 1px 0 #ffffff, 0 2px 4px rgb(19 26 23 / 0.06), 0 22px 44px -18px rgb(19 26 23 / 0.3);
+  --campo-fundo: #f2f5f3;
+  --campo-sombra: inset 0 2px 4px rgb(19 26 23 / 0.09), inset 0 0 0 1px rgb(19 26 23 / 0.08), 0 1px 0 #ffffff;
+  --acento-grad: linear-gradient(135deg, #10804b 0%, #0e7444 50%, #0a5a35 100%);
+  --acento-brilho: 0 0 0 1px rgb(14 116 68 / 0.25), 0 10px 26px -10px rgb(14 116 68 / 0.5);
+  --acento-halo: none;
+  --acento-halo-icone: 0 0 0 transparent;
+  --vidro: rgb(255 255 255 / 0.9);
+  --vidro-borda: rgb(19 26 23 / 0.08);
 }
 
 @theme inline {
@@ -57,12 +96,115 @@
 
 body {
   background: var(--bg);
+  background-image: var(--bg-fundo);
+  background-attachment: fixed;
   color: var(--text);
 }
 
 @layer components {
   .rotulo {
     @apply font-mono text-[11px] uppercase tracking-[0.08em] text-text-2;
+  }
+
+  /* Cartão elevado: superfície com luz no topo, borda fina e sombra em duas camadas. */
+  .cartao {
+    border-radius: 18px;
+    border: 1px solid var(--cartao-borda);
+    background: var(--cartao-fundo);
+    box-shadow: var(--cartao-sombra);
+  }
+  .cartao-alto {
+    box-shadow: var(--cartao-sombra-alta);
+  }
+  /* Cartão ativo/atual: mesma elevação com contorno e brilho no verde. */
+  .cartao-ativo {
+    border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+    box-shadow: var(--cartao-sombra), var(--acento-brilho);
+  }
+  /* Vazio, bloqueado ou "em breve": tracejado e sem sombra, como uma vaga ainda não ocupada. */
+  .cartao-vago {
+    border-radius: 18px;
+    border: 1px dashed var(--line);
+    background: color-mix(in srgb, var(--surface) 35%, transparent);
+  }
+  /* Cartão de destaque (lição da semana, revisão): gradiente verde com brilho. */
+  .cartao-acento {
+    border-radius: 18px;
+    background: var(--acento-grad);
+    color: var(--on-accent);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), var(--acento-brilho);
+  }
+
+  .botao-primario {
+    background: var(--acento-grad);
+    color: var(--on-accent);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28), var(--acento-brilho);
+    transition: transform 120ms ease, box-shadow 160ms ease, filter 160ms ease;
+  }
+  .botao-primario:hover {
+    filter: brightness(1.05);
+  }
+  .botao-secundario {
+    border: 1px solid var(--cartao-borda);
+    background: var(--cartao-fundo);
+    box-shadow: var(--cartao-sombra);
+    transition: transform 120ms ease;
+  }
+  .botao-primario:active:not(:disabled),
+  .botao-secundario:active:not(:disabled),
+  .pressionavel:active {
+    transform: scale(0.98);
+  }
+
+  /* Campo rebaixado: o oposto do cartão, afundado na superfície. */
+  .campo {
+    border: 1px solid transparent;
+    background: var(--campo-fundo);
+    box-shadow: var(--campo-sombra);
+    transition: box-shadow 160ms ease, border-color 160ms ease;
+  }
+  .campo:focus {
+    border-color: var(--accent);
+    box-shadow: var(--campo-sombra), 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
+  }
+
+  /* Trilho rebaixado (barras de progresso, controles segmentados). */
+  .trilho-fundo {
+    background: var(--campo-fundo);
+    box-shadow: var(--campo-sombra);
+  }
+  .barra-acento {
+    background: var(--acento-grad);
+    box-shadow: var(--acento-halo);
+  }
+  .numero-brilho {
+    text-shadow: var(--acento-halo);
+  }
+
+  /* Vidro fosco: barra de abas e cabeçalho da lição. */
+  .vidro {
+    background: var(--vidro);
+    border: 1px solid var(--vidro-borda);
+    backdrop-filter: blur(22px) saturate(1.6);
+    -webkit-backdrop-filter: blur(22px) saturate(1.6);
+  }
+}
+
+/* Entrada suave das seções da tela, uma depois da outra. */
+@media (prefers-reduced-motion: no-preference) {
+  .entrada > * {
+    animation: subir 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .entrada > *:nth-child(2) { animation-delay: 40ms; }
+  .entrada > *:nth-child(3) { animation-delay: 80ms; }
+  .entrada > *:nth-child(4) { animation-delay: 120ms; }
+  .entrada > *:nth-child(5) { animation-delay: 160ms; }
+  .entrada > *:nth-child(n + 6) { animation-delay: 200ms; }
+}
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
   }
 }
 

@@ -23,7 +23,7 @@ export function SeletorAparencia() {
       <h2 id="rotulo-aparencia" className="rotulo">
         Aparência
       </h2>
-      <div className="grid grid-cols-3 gap-1.5 rounded-xl border border-line bg-surface p-1">
+      <div className="trilho-fundo grid grid-cols-3 gap-1 rounded-2xl p-1">
         {OPCOES.map((opcao) => {
           const ativa = opcao.valor === tema;
           return (
@@ -35,8 +35,8 @@ export function SeletorAparencia() {
                 setTema(opcao.valor);
                 salvarTema(opcao.valor).catch(() => {});
               }}
-              className={`h-11 cursor-pointer rounded-[9px] text-sm font-semibold ${
-                ativa ? "bg-accent text-on-accent" : "bg-transparent text-text-2"
+              className={`h-11 cursor-pointer rounded-xl text-sm font-semibold transition-all ${
+                ativa ? "botao-primario" : "bg-transparent text-text-2 hover:text-text"
               }`}
             >
               {opcao.rotulo}

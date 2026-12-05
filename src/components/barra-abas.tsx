@@ -49,9 +49,9 @@ export function BarraAbas() {
   return (
     <nav
       aria-label="Principal"
-      className="fixed inset-x-0 bottom-0 z-10 mx-auto max-w-[480px] border-t border-line bg-nav pb-[env(safe-area-inset-bottom)]"
+      className="fixed inset-x-0 bottom-0 z-10 mx-auto max-w-[480px] px-3 pb-[calc(10px+env(safe-area-inset-bottom))]"
     >
-      <ul className="grid h-[76px] grid-cols-4">
+      <ul className="vidro grid h-[68px] grid-cols-4 rounded-[26px] p-1.5 shadow-[0_18px_40px_-16px_rgb(0_0_0/0.55)]">
         {ABAS.map((aba) => {
           const ativa = caminho === aba.href || caminho.startsWith(aba.href + "/");
           return (
@@ -59,8 +59,8 @@ export function BarraAbas() {
               <Link
                 href={aba.href}
                 aria-current={ativa ? "page" : undefined}
-                className={`flex h-full flex-col items-center justify-center gap-1 text-[11px] ${
-                  ativa ? "font-semibold text-accent" : "font-medium text-text-2"
+                className={`pressionavel flex h-full flex-col items-center justify-center gap-0.5 rounded-[20px] text-[11px] transition-colors ${
+                  ativa ? "bg-accent/12 font-semibold text-accent shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--accent)_28%,transparent)]" : "font-medium text-text-2"
                 }`}
               >
                 <svg
@@ -73,6 +73,7 @@ export function BarraAbas() {
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   aria-hidden="true"
+                  style={ativa ? { filter: "drop-shadow(var(--acento-halo-icone))" } : undefined}
                 >
                   {aba.icone}
                 </svg>

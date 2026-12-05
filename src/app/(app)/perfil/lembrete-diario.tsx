@@ -105,7 +105,7 @@ export function LembreteDiario({
       <h2 id="rotulo-lembrete" className="rotulo">
         Lembrete diário
       </h2>
-      <div className="flex flex-col rounded-xl border border-line bg-surface">
+      <div className="flex flex-col cartao">
         <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
           <span className="flex flex-col">
             <span id="rotulo-interruptor" className="text-[15px] font-semibold">
@@ -121,10 +121,10 @@ export function LembreteDiario({
             disabled={ocupado || suporte === "carregando" || suporte === "nao" || suporte === "ios-sem-instalar"}
             onClick={alternar}
             className={`flex h-8 w-[52px] shrink-0 cursor-pointer rounded-2xl p-[3px] disabled:cursor-not-allowed disabled:opacity-50 ${
-              ligado ? "justify-end bg-accent" : "justify-start bg-track"
+              ligado ? "barra-acento justify-end shadow-[var(--acento-brilho)]" : "trilho-fundo justify-start"
             }`}
           >
-            <span className="size-[26px] rounded-full bg-white" />
+            <span className="size-[26px] rounded-full bg-white shadow-[0_2px_6px_rgb(0_0_0/0.35)]" />
           </button>
         </div>
         <label className="flex items-center justify-between px-4 py-3">

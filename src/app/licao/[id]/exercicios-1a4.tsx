@@ -87,7 +87,7 @@ export function InventarioFaca({ r, set }: PropsExercicio<Inventario>) {
           {T.adicionar}
         </button>
       )}
-      <div className="flex flex-col gap-2.5 rounded-xl border border-line bg-surface px-4 py-3.5">
+      <div className="flex flex-col gap-2.5 cartao px-4 py-3.5">
         <div className="flex justify-between">
           <span className="rotulo">Diagnóstico</span>
           <span className="font-mono text-xs">

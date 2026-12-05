@@ -10,7 +10,7 @@ export default async function LayoutApp({ children }: { children: React.ReactNod
   return (
     <>
       <SincronizarTema temaDoPerfil={perfil.tema} />
-      <main className="mx-auto flex min-h-dvh w-full max-w-[480px] flex-col gap-6 px-5 pt-7 pb-[calc(76px+24px+env(safe-area-inset-bottom))]">
+      <main className="entrada mx-auto flex min-h-dvh w-full max-w-[480px] flex-col gap-6 px-5 pt-7 pb-[calc(76px+40px+env(safe-area-inset-bottom))]">
         {children}
       </main>
       <BarraAbas />

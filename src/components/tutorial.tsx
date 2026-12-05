@@ -32,7 +32,7 @@ export function ComoFuncionaSistema({ Titulo = "h1" }: { Titulo?: "h1" | "h2" })
       <p className="text-base leading-[1.55] text-text-2">8 semanas, uma ferramenta por semana. Toda lição segue o mesmo ciclo:</p>
       <ol className="flex flex-col gap-2.5">
         {CICLO.map((c) => (
-          <li key={c.n} className="flex items-center gap-3.5 rounded-xl border border-line bg-surface px-4 py-3.5">
+          <li key={c.n} className="flex items-center gap-3.5 cartao px-4 py-3.5">
             <span className="w-[30px] font-mono text-xl font-semibold text-accent">{c.n}</span>
             <span className="flex flex-col">
               <span className="font-semibold">{c.titulo}</span>
@@ -51,7 +51,7 @@ export function ComoUsarApp({ Titulo = "h1" }: { Titulo?: "h1" | "h2" }) {
       <Titulo className="text-[30px] leading-[1.15] font-bold">Como usar o app</Titulo>
       <ol className="flex flex-col gap-3.5">
         {TELAS.map((t) => (
-          <li key={t.img} className="flex flex-col overflow-hidden rounded-xl border border-line bg-surface">
+          <li key={t.img} className="flex flex-col overflow-hidden cartao">
             {/* eslint-disable-next-line @next/next/no-img-element -- print estático, já no tamanho certo */}
             <img src={`/tutorial/${t.img}-escuro.jpg`} alt="" width={780} height={t.altura} loading="lazy" className="so-escuro h-auto w-full border-b border-line" />
             {/* eslint-disable-next-line @next/next/no-img-element */}

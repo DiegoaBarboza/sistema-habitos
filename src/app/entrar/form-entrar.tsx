@@ -75,7 +75,7 @@ export function FormEntrar({ linkInvalido }: { linkInvalido: boolean }) {
 
   if (enviadoPara) {
     return (
-      <div className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-[22px]">
+      <div className="flex flex-col gap-3 cartao p-[22px]">
         <div className="flex size-11 items-center justify-center rounded-xl bg-accent/15">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <rect x="3" y="5" width="18" height="14" rx="2" />
@@ -97,7 +97,7 @@ export function FormEntrar({ linkInvalido }: { linkInvalido: boolean }) {
     );
   }
 
-  const campo = "h-[54px] w-full rounded-xl border border-line bg-input px-4 text-base outline-none focus:border-accent";
+  const campo = "h-[54px] w-full rounded-2xl campo px-4 text-base outline-none focus:border-accent";
 
   return (
     <form onSubmit={modo === "senha" ? entrar : enviarLink} className="flex flex-col gap-3.5">
@@ -139,7 +139,7 @@ export function FormEntrar({ linkInvalido }: { linkInvalido: boolean }) {
       <button
         type="submit"
         disabled={enviando}
-        className="h-14 cursor-pointer rounded-xl bg-accent text-base font-bold text-on-accent disabled:opacity-60"
+        className="h-14 cursor-pointer rounded-2xl botao-primario text-base font-bold text-on-accent disabled:opacity-60"
       >
         {modo === "senha" ? (enviando ? "Entrando…" : "Entrar") : enviando ? "Enviando…" : "Receber link de acesso"}
       </button>

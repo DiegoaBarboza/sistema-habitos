@@ -23,7 +23,7 @@ export default async function Progresso({ searchParams }: PageProps<"/progresso"
     <>
       <div className="flex items-end justify-between">
         <h1 className="text-[28px] font-bold">Progresso</h1>
-        <nav aria-label="Período" className="flex rounded-[10px] border border-line bg-surface p-[3px]">
+        <nav aria-label="Período" className="trilho-fundo flex rounded-xl p-[3px]">
           {PERIODOS.map((op) => (
             <Link
               key={op}
@@ -32,7 +32,7 @@ export default async function Progresso({ searchParams }: PageProps<"/progresso"
               scroll={false}
               aria-current={op === periodo ? "page" : undefined}
               className={`flex h-9 min-w-12 items-center justify-center rounded-lg px-2.5 font-mono text-xs font-semibold ${
-                op === periodo ? "bg-accent text-on-accent" : "text-text-2"
+                op === periodo ? "botao-primario" : "text-text-2"
               }`}
             >
               {ROTULO[op]}
@@ -42,7 +42,7 @@ export default async function Progresso({ searchParams }: PageProps<"/progresso"
       </div>
 
       {!p.temHabitos ? (
-        <p className="rounded-xl border border-dashed border-line p-5 text-[15px] leading-normal text-text-2">
+        <p className="cartao-vago p-5 text-[15px] leading-normal text-text-2">
           Seus indicadores aparecem aqui depois que o check-in começar, na semana 2.
         </p>
       ) : (
@@ -62,7 +62,7 @@ export default async function Progresso({ searchParams }: PageProps<"/progresso"
             <Indicador rotulo="VERSÃO MÍNIMA" valor={String(p.minimo)} sub="dias salvos pelo mínimo" />
           </div>
 
-          <section aria-labelledby="por-semana" className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-4">
+          <section aria-labelledby="por-semana" className="flex flex-col gap-3 cartao p-4">
             <div className="flex justify-between">
               <h2 id="por-semana" className="text-[15px] font-semibold">
                 Adesão por semana
@@ -86,7 +86,7 @@ export default async function Progresso({ searchParams }: PageProps<"/progresso"
                 <div key={s.semana} className="flex h-full flex-1 flex-col items-center justify-end gap-1">
                   {s.taxa !== null && <span className="font-mono text-[10px] text-text-2">{pct(s.taxa)}</span>}
                   <div
-                    className={`w-full rounded-t ${s.taxa === null ? "bg-track" : s.atual ? "bg-accent" : "bg-accent-mid"}`}
+                    className={`w-full rounded-[6px] ${s.taxa === null ? "trilho-fundo" : s.atual ? "barra-acento" : "bg-accent-mid"}`}
                     style={{ height: s.taxa === null ? 4 : Math.max(4, Math.round(s.taxa * ALTURA)) }}
                   />
                 </div>
@@ -113,7 +113,7 @@ export default async function Progresso({ searchParams }: PageProps<"/progresso"
               </span>
             </div>
             {p.porHabito.map((h) => (
-              <div key={h.id} className="flex flex-col gap-2 rounded-xl border border-line bg-surface px-3.5 py-3">
+              <div key={h.id} className="flex flex-col gap-2 cartao px-3.5 py-3">
                 <div className="flex justify-between">
                   <span className="text-sm font-semibold">{h.nome}</span>
                   <span className="font-mono text-[13px] text-accent">{pct(h.taxa)}</span>
@@ -131,14 +131,14 @@ export default async function Progresso({ searchParams }: PageProps<"/progresso"
 
       {p.revisao &&
         (p.revisao.dias === 0 ? (
-          <Link href="/revisao" className="flex items-center gap-3 rounded-xl bg-accent px-4 py-3.5 text-on-accent">
+          <Link href="/revisao" className="flex items-center gap-3 cartao-acento pressionavel px-4 py-3.5">
             <IconeCalendario />
             <span className="text-sm leading-normal font-semibold">
               Revisão mensal guiada disponível: manter, ajustar ou remover cada hábito.
             </span>
           </Link>
         ) : (
-          <div className="flex items-center gap-3 rounded-xl border border-dashed border-line px-4 py-3.5">
+          <div className="flex items-center gap-3 cartao-vago px-4 py-3.5">
             <IconeCalendario />
             <span className="text-sm leading-normal text-text-2">
               Revisão mensal guiada libera em{" "}
@@ -161,9 +161,9 @@ export default async function Progresso({ searchParams }: PageProps<"/progresso"
 
 function Indicador({ rotulo, valor, sub, destaque }: { rotulo: string; valor: string; sub: string; destaque?: boolean }) {
   return (
-    <div className="flex flex-col gap-1 rounded-xl border border-line bg-surface p-3.5">
+    <div className={`flex flex-col gap-1 cartao p-4 ${destaque ? "cartao-ativo" : ""}`}>
       <span className="font-mono text-[10px] tracking-[0.06em] text-text-2">{rotulo}</span>
-      <span className={`font-mono text-[30px] font-semibold ${destaque ? "text-accent" : ""}`}>{valor}</span>
+      <span className={`font-mono text-[30px] font-semibold ${destaque ? "numero-brilho text-accent" : ""}`}>{valor}</span>
       <span className="text-xs text-text-2">{sub}</span>
     </div>
   );
@@ -172,7 +172,7 @@ function Indicador({ rotulo, valor, sub, destaque }: { rotulo: string; valor: st
 // Mínimo = metade inferior preenchida (decisão de marca): o estado não depende só do tom de verde.
 function Celula({ estado, pequena }: { estado: EstadoDia; pequena?: boolean }) {
   const tamanho = pequena ? "size-2.5 rounded-[2px]" : "h-[18px] rounded-[3px]";
-  if (estado === "feito") return <span className={`${tamanho} bg-accent`} />;
+  if (estado === "feito") return <span className={`${tamanho} barra-acento`} />;
   if (estado === "minimo")
     return (
       <span
@@ -180,7 +180,7 @@ function Celula({ estado, pequena }: { estado: EstadoDia; pequena?: boolean }) {
         style={{ background: "linear-gradient(to top, var(--accent-mid) 50%, var(--track) 50%)" }}
       />
     );
-  if (estado === "falhou") return <span className={`${tamanho} border border-line bg-track`} />;
+  if (estado === "falhou") return <span className={`${tamanho} trilho-fundo`} />;
   return <span className={`${tamanho} border border-dashed border-line`} />;
 }
 
