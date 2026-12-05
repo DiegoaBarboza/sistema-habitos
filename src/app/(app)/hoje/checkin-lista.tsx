@@ -96,11 +96,19 @@ export function CheckinLista({
     return naFila ? naFila.estado : (estados[id] ?? null);
   };
 
+  const cumpridos = cartoes.filter((c) => {
+    const e = estadoDe(c.id);
+    return e === "feito" || e === "minimo";
+  }).length;
+
   return (
     <section aria-labelledby="titulo-checkin" className="flex flex-col gap-2">
       <div className="flex items-baseline justify-between">
-        <h2 id="titulo-checkin" className="text-base font-semibold">
+        <h2 id="titulo-checkin" className="flex items-baseline gap-2 text-lg font-bold">
           {qual === "hoje" ? "Check-in de hoje" : "Check-in de ontem"}
+          <span className="font-mono text-[13px] font-semibold text-accent">
+            {cumpridos}/{cartoes.length}
+          </span>
         </h2>
         {cartoesOntem.length > 0 && (
           <button
@@ -114,6 +122,19 @@ export function CheckinLista({
             {qual === "hoje" ? "marcar ontem" : "voltar para hoje"}
           </button>
         )}
+      </div>
+      <div
+        className="trilho-fundo mb-1 h-1.5 rounded-full"
+        role="progressbar"
+        aria-valuenow={cumpridos}
+        aria-valuemin={0}
+        aria-valuemax={cartoes.length}
+        aria-label="Hábitos cumpridos"
+      >
+        <div
+          className="barra-acento h-full rounded-full transition-[width] duration-500"
+          style={{ width: `${cartoes.length ? (cumpridos / cartoes.length) * 100 : 0}%` }}
+        />
       </div>
       {cartoes.map((c) => (
         <CartaoCheckin

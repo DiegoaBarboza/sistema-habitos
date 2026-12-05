@@ -1,4 +1,5 @@
 import "server-only";
+import { textoAncora } from "@/lib/ancora";
 import { diaNoFuso } from "@/lib/datas";
 import {
   adesao,
@@ -75,7 +76,7 @@ export async function obterHoje() {
       .map((h) => ({
         id: h.id,
         nome: h.nome,
-        detalhe: [h.horario?.slice(0, 5), h.lugar, h.ancora && `depois de ${h.ancora}`].filter(Boolean).join(" · "),
+        detalhe: [h.horario?.slice(0, 5), h.lugar, h.ancora && textoAncora(h.ancora)].filter(Boolean).join(" · "),
         versaoMinima: h.versao_minima,
         estado: estadoDe(h.id, d) as EstadoCheckin | null,
         diaDeNaoFalhar: d === dia && falhouOntem(base, h, dia),

@@ -48,8 +48,6 @@ export default async function Hoje() {
         </Link>
       </div>
 
-      {frase && <FraseCartao {...frase} />}
-
       {!h.temHabitos ? (
         <div className="flex flex-col gap-3 cartao-vago p-5">
           <p className="text-[15px] leading-normal">Seu check-in começa na semana 2. Primeiro, conclua o inventário.</p>
@@ -64,6 +62,8 @@ export default async function Hoje() {
         </div>
       ) : (
         <>
+          <CheckinLista hoje={h.dia} ontem={h.ontem} cartoesHoje={h.cartoesHoje} cartoesOntem={h.cartoesOntem} />
+          <AjustesPendentes ajustes={h.ajustesPendentes} />
           <div className="grid grid-cols-3 gap-2">
             <Indicador rotulo="HOJE" valor={`${h.indicadores.hoje.feitos}/${h.indicadores.hoje.previstos}`} />
             <Indicador rotulo="ADESÃO SEM." valor={pct(h.indicadores.adesaoSemana)} destaque />
@@ -110,8 +110,6 @@ export default async function Hoje() {
             </div>
           </div>
 
-          <CheckinLista hoje={h.dia} ontem={h.ontem} cartoesHoje={h.cartoesHoje} cartoesOntem={h.cartoesOntem} />
-          <AjustesPendentes ajustes={h.ajustesPendentes} />
         </>
       )}
 
@@ -130,6 +128,9 @@ export default async function Hoje() {
           </span>
         </Link>
       )}
+
+      {/* A frase fecha a tela: primeiro o que fazer agora (check-in), depois como está indo, depois o que aprender. */}
+      {frase && <FraseCartao {...frase} />}
     </>
   );
 }
