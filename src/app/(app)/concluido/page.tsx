@@ -29,7 +29,7 @@ export default async function Concluido() {
       </div>
       <dl className="flex flex-col gap-2">
         {itens.map((i) => (
-          <div key={i.rotulo} className="flex items-center justify-between rounded-xl border border-line bg-surface px-4 py-3.5">
+          <div key={i.rotulo} className="flex items-center justify-between cartao px-4 py-3.5">
             <dt className="font-mono text-[11px] tracking-[0.06em] text-text-2">{i.rotulo}</dt>
             <dd className="font-mono text-2xl font-semibold text-accent">{i.valor}</dd>
           </div>
@@ -41,7 +41,7 @@ export default async function Concluido() {
             Outros módulos
           </h2>
           {emBreve.map((m) => (
-            <div key={m.id} className="flex items-center justify-between rounded-xl border border-dashed border-line px-4 py-3.5">
+            <div key={m.id} className="flex items-center justify-between cartao-vago px-4 py-3.5">
               <span className="font-semibold text-text-2">{m.titulo}</span>
               <span className="font-mono text-[11px] text-text-2">EM BREVE</span>
             </div>

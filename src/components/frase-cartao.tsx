@@ -53,7 +53,8 @@ export function FraseCartao({ licaoId, indice, frase, dia, tema, rotulo }: Props
   }
 
   return (
-    <figure className="flex flex-col gap-2.5 rounded-xl border border-line bg-surface p-4">
+    <figure className="relative flex flex-col gap-2.5 overflow-hidden cartao cartao-alto p-[18px]">
+      <span aria-hidden="true" className="pointer-events-none absolute -top-16 -right-12 size-44 rounded-full bg-accent/15 blur-3xl" />
       <span className="font-mono text-[10px] tracking-[0.06em] text-text-2">{rotulo ?? `FRASE DO DIA · DIA ${dia}`}</span>
       <blockquote className="text-lg leading-snug font-bold" aria-label={textoLimpo(frase.texto)}>
         <TextoFrase texto={frase.texto} />
@@ -67,7 +68,7 @@ export function FraseCartao({ licaoId, indice, frase, dia, tema, rotulo }: Props
           type="button"
           aria-expanded={menu}
           onClick={() => setMenu(!menu)}
-          className="flex min-h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-[10px] border border-line px-3 text-[13px] font-semibold"
+          className="botao-secundario flex min-h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-xl px-3.5 text-[13px] font-semibold"
         >
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 002 2h10a2 2 0 002-2v-5" />
@@ -76,7 +77,7 @@ export function FraseCartao({ licaoId, indice, frase, dia, tema, rotulo }: Props
         </button>
       </div>
       {menu && (
-        <div className="grid grid-cols-2 gap-1.5" role="group" aria-label="Formato da imagem">
+        <div className="trilho-fundo grid grid-cols-2 gap-1 rounded-2xl p-1" role="group" aria-label="Formato da imagem">
           {(
             [
               ["status", "Status / stories"],
@@ -88,7 +89,7 @@ export function FraseCartao({ licaoId, indice, frase, dia, tema, rotulo }: Props
               type="button"
               disabled={gerando !== null}
               onClick={() => compartilhar(f)}
-              className="min-h-11 cursor-pointer rounded-[10px] border border-line bg-bg px-2 text-[13px] font-semibold disabled:opacity-60"
+              className="min-h-11 cursor-pointer rounded-xl px-2 text-[13px] font-semibold hover:bg-text/5 disabled:opacity-60"
             >
               {gerando === f ? "Gerando…" : nome}
             </button>

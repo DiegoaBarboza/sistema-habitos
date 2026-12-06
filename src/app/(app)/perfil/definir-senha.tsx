@@ -60,7 +60,7 @@ export function DefinirSenha({ temSenha }: { temSenha: boolean }) {
               autoComplete="new-password"
               value={senha}
               onChange={(e) => setSenha(e.target.value)}
-              className="h-12 min-w-0 grow rounded-xl border border-line bg-input px-4 text-base outline-none focus:border-accent"
+              className="h-12 min-w-0 grow rounded-2xl campo px-4 text-base outline-none focus:border-accent"
             />
             <button
               type="button"
@@ -79,7 +79,7 @@ export function DefinirSenha({ temSenha }: { temSenha: boolean }) {
           <button
             type="submit"
             disabled={salvando}
-            className="h-12 cursor-pointer rounded-xl bg-accent text-[15px] font-bold text-on-accent disabled:opacity-60"
+            className="h-12 cursor-pointer rounded-2xl botao-primario text-[15px] font-bold text-on-accent disabled:opacity-60"
           >
             {salvando ? "Salvando…" : "Salvar senha"}
           </button>

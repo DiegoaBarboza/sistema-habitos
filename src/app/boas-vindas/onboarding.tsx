@@ -95,7 +95,7 @@ export function Onboarding({
                 value={nome}
                 onChange={(e) => setNome(e.target.value)}
                 placeholder="Seu primeiro nome"
-                className="h-[54px] w-full rounded-xl border border-line bg-input px-4 text-base outline-none focus:border-accent"
+                className="h-[54px] w-full rounded-2xl campo px-4 text-base outline-none focus:border-accent"
               />
             </div>
             <fieldset className="flex flex-col gap-2.5">
@@ -108,7 +108,7 @@ export function Onboarding({
                     aria-pressed={h === hora}
                     onClick={() => setHora(h)}
                     className={`h-12 cursor-pointer rounded-[10px] border font-mono text-[15px] font-semibold ${
-                      h === hora ? "border-accent bg-accent text-on-accent" : "border-line bg-surface text-text"
+                      h === hora ? "border-transparent botao-primario" : "border-transparent botao-secundario text-text"
                     }`}
                   >
                     {h}
@@ -126,7 +126,7 @@ export function Onboarding({
             <p className="text-base leading-[1.55] text-text-2">
               Sua primeira tarefa é mapear o que você já faz no automático. É a linha de base do seu painel.
             </p>
-            <div className="flex flex-col gap-2 rounded-2xl border border-line bg-surface p-[18px]">
+            <div className="flex flex-col gap-2 cartao p-[18px]">
               <span className="font-mono text-[11px] tracking-[0.06em] text-accent">SEMANA 1 · {primeiraLicao.duracao} MIN</span>
               <span className="text-xl font-bold">{primeiraLicao.titulo}</span>
               <span className="text-sm leading-normal text-text-2">
@@ -159,7 +159,7 @@ export function Onboarding({
             type="button"
             onClick={() => irPara(passo + 1)}
             disabled={!podeContinuar}
-            className="h-14 grow cursor-pointer rounded-xl bg-accent text-base font-bold text-on-accent disabled:cursor-not-allowed disabled:opacity-50"
+            className="h-14 grow cursor-pointer rounded-2xl botao-primario text-base font-bold text-on-accent disabled:cursor-not-allowed disabled:opacity-50"
           >
             Continuar
           </button>
@@ -168,7 +168,7 @@ export function Onboarding({
             type="button"
             onClick={comecar}
             disabled={salvando}
-            className="h-14 grow cursor-pointer rounded-xl bg-accent text-base font-bold text-on-accent disabled:opacity-60"
+            className="h-14 grow cursor-pointer rounded-2xl botao-primario text-base font-bold text-on-accent disabled:opacity-60"
           >
             {salvando ? "Salvando…" : "Começar a semana 1"}
           </button>

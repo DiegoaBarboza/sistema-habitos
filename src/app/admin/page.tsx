@@ -51,7 +51,7 @@ export default async function Admin() {
 
       <section className="flex flex-col gap-3">
         <h2 className="rotulo">Lotes</h2>
-        <div className="overflow-x-auto rounded-xl border border-line bg-surface">
+        <div className="overflow-x-auto cartao">
           <table className="w-full text-left text-sm">
             <thead className="font-mono text-[11px] text-text-2">
               <tr>
@@ -88,7 +88,7 @@ export default async function Admin() {
 
       <section className="flex flex-col gap-3">
         <h2 className="rotulo">Últimos pedidos</h2>
-        <ul className="flex flex-col divide-y divide-line rounded-xl border border-line bg-surface text-sm">
+        <ul className="flex flex-col divide-y divide-line cartao text-sm">
           {lista.slice(0, 30).map((v) => (
             <li key={v.kiwify_order_id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
               <span className="font-semibold">{v.email}</span>
@@ -104,7 +104,7 @@ export default async function Admin() {
 
       <section className="flex flex-col gap-3">
         <h2 className="rotulo">Últimos avisos da Kiwify (webhook)</h2>
-        <ul className="flex flex-col divide-y divide-line rounded-xl border border-line bg-surface font-mono text-xs">
+        <ul className="flex flex-col divide-y divide-line cartao font-mono text-xs">
           {(logs ?? []).map((l, i) => (
             <li key={i} className="flex flex-wrap gap-x-4 gap-y-1 px-4 py-3">
               <span className="text-text-2">{data(l.recebido_em)}</span>
@@ -122,7 +122,7 @@ export default async function Admin() {
 
 function Numero({ rotulo, valor, destaque }: { rotulo: string; valor: string; destaque?: boolean }) {
   return (
-    <div className="flex flex-col gap-1 rounded-xl border border-line bg-surface p-4">
+    <div className="flex flex-col gap-1 cartao p-4">
       <span className="font-mono text-[10px] tracking-[0.06em] text-text-2">{rotulo}</span>
       <span className={`text-2xl font-bold ${destaque ? "text-accent" : ""}`}>{valor}</span>
     </div>

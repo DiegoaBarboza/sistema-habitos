@@ -96,11 +96,19 @@ export function CheckinLista({
     return naFila ? naFila.estado : (estados[id] ?? null);
   };
 
+  const cumpridos = cartoes.filter((c) => {
+    const e = estadoDe(c.id);
+    return e === "feito" || e === "minimo";
+  }).length;
+
   return (
     <section aria-labelledby="titulo-checkin" className="flex flex-col gap-2">
       <div className="flex items-baseline justify-between">
-        <h2 id="titulo-checkin" className="text-base font-semibold">
+        <h2 id="titulo-checkin" className="flex items-baseline gap-2 text-lg font-bold">
           {qual === "hoje" ? "Check-in de hoje" : "Check-in de ontem"}
+          <span className="font-mono text-[13px] font-semibold text-accent">
+            {cumpridos}/{cartoes.length}
+          </span>
         </h2>
         {cartoesOntem.length > 0 && (
           <button
@@ -115,6 +123,19 @@ export function CheckinLista({
           </button>
         )}
       </div>
+      <div
+        className="trilho-fundo mb-1 h-1.5 rounded-full"
+        role="progressbar"
+        aria-valuenow={cumpridos}
+        aria-valuemin={0}
+        aria-valuemax={cartoes.length}
+        aria-label="Hábitos cumpridos"
+      >
+        <div
+          className="barra-acento h-full rounded-full transition-[width] duration-500"
+          style={{ width: `${cartoes.length ? (cumpridos / cartoes.length) * 100 : 0}%` }}
+        />
+      </div>
       {cartoes.map((c) => (
         <CartaoCheckin
           key={`${dia}-${c.id}`}
@@ -126,7 +147,7 @@ export function CheckinLista({
         />
       ))}
       {(!online || fila.length > 0) && (
-        <p role="status" className="rounded-[10px] bg-warn/15 px-3 py-2 text-[13px] text-warn">
+        <p role="status" className="rounded-xl bg-warn/15 px-3 py-2 text-[13px] text-warn">
           Sem conexão: o check-in será enviado quando voltar
         </p>
       )}
@@ -170,8 +191,8 @@ function CartaoCheckin({
 
   return (
     <div
-      className={`flex flex-col overflow-hidden rounded-xl border bg-surface ${
-        estado === null ? "border-dashed border-warn" : "border-line"
+      className={`flex flex-col overflow-hidden transition-shadow ${
+        estado === null ? "cartao-vago border-warn! shadow-[0_0_24px_-12px_var(--warn)]" : cumprido ? "cartao" : "cartao opacity-80"
       }`}
     >
       {c.diaDeNaoFalhar && (
@@ -195,8 +216,8 @@ function CartaoCheckin({
           className="flex min-h-[60px] grow cursor-pointer items-center gap-3 py-2.5 pl-3.5 text-left select-none"
         >
           <span
-            className={`flex size-[26px] shrink-0 items-center justify-center rounded-[7px] ${
-              cumprido ? "bg-accent" : "border-2 border-text-2"
+            className={`flex size-7 shrink-0 items-center justify-center rounded-[9px] transition-all ${
+              cumprido ? "barra-acento shadow-[var(--acento-brilho)]" : "trilho-fundo"
             }`}
           >
             {cumprido && (
@@ -222,13 +243,13 @@ function CartaoCheckin({
           aria-label={`Mais opções para ${c.nome}`}
           aria-expanded={menuAberto}
           onClick={abrirMenu}
-          className="w-11 shrink-0 cursor-pointer text-lg text-text-2"
+          className="m-2 w-10 shrink-0 cursor-pointer rounded-xl text-lg text-text-2 hover:bg-text/5"
         >
           ⋯
         </button>
       </div>
       {menuAberto && (
-        <div className="grid grid-cols-3 gap-1.5 border-t border-line p-2" role="group" aria-label={`Registrar ${c.nome}`}>
+        <div className="trilho-fundo mx-2 mb-2 grid grid-cols-3 gap-1 rounded-2xl p-1" role="group" aria-label={`Registrar ${c.nome}`}>
           <OpcaoMenu ativa={estado === "feito"} onClick={() => registrar("feito")}>
             Feito
           </OpcaoMenu>
@@ -250,8 +271,8 @@ function OpcaoMenu({ ativa, onClick, children }: { ativa: boolean; onClick: () =
       type="button"
       aria-pressed={ativa}
       onClick={onClick}
-      className={`min-h-11 cursor-pointer rounded-[10px] border px-2 py-1.5 text-[13px] font-semibold ${
-        ativa ? "border-accent bg-accent text-on-accent" : "border-line bg-bg text-text"
+      className={`min-h-11 cursor-pointer rounded-xl px-2 py-1.5 text-[13px] font-semibold transition-all ${
+        ativa ? "botao-primario" : "text-text hover:bg-text/5"
       }`}
     >
       {children}

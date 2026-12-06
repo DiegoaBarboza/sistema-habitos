@@ -29,7 +29,7 @@ export default async function SemAcesso() {
         {paginaVenda && (
           <a
             href={paginaVenda}
-            className="flex h-14 items-center justify-center rounded-xl bg-accent text-base font-bold text-on-accent"
+            className="flex h-14 items-center justify-center rounded-2xl botao-primario text-base font-bold text-on-accent"
           >
             Conhecer o módulo {modulo.titulo}
           </a>

@@ -23,7 +23,7 @@ export default async function Semanas() {
         <h1 className="text-[28px] font-bold">{modulo.titulo}</h1>
       </div>
 
-      <div className="flex flex-col gap-2.5 rounded-xl border border-line bg-surface px-4 py-3.5">
+      <div className="flex flex-col gap-2.5 cartao px-4 py-3.5">
         <div className="flex items-baseline justify-between">
           <span className="text-[15px] font-semibold">
             {concluidas} de {TOTAL_SEMANAS} semanas concluídas
@@ -31,14 +31,14 @@ export default async function Semanas() {
           <span className="font-mono text-[13px] text-accent">{pct}%</span>
         </div>
         <div
-          className="h-2 rounded bg-track"
+          className="trilho-fundo h-2.5 rounded-full"
           role="progressbar"
           aria-valuenow={pct}
           aria-valuemin={0}
           aria-valuemax={100}
           aria-label="Semanas concluídas"
         >
-          <div className="h-full rounded bg-accent" style={{ width: `${pct}%` }} />
+          <div className="barra-acento h-full rounded-full" style={{ width: `${pct}%` }} />
         </div>
       </div>
 
@@ -58,7 +58,7 @@ export default async function Semanas() {
           {emBreve.map((m) => (
             <div
               key={m.id}
-              className="flex items-center justify-between rounded-xl border border-dashed border-line px-4 py-3.5"
+              className="flex items-center justify-between cartao-vago px-4 py-3.5"
             >
               <span className="font-semibold text-text-2">{m.titulo}</span>
               <span className="font-mono text-[11px] text-text-2">EM BREVE</span>
@@ -84,8 +84,8 @@ function LinhaSemana({ semana: s }: { semana: SemanaDoModulo }) {
   const conteudo = (
     <>
       <span
-        className={`flex size-8 shrink-0 items-center justify-center rounded-[9px] ${
-          s.estado === "bloqueada" ? "border border-line" : "bg-accent"
+        className={`flex size-9 shrink-0 items-center justify-center rounded-xl ${
+          s.estado === "bloqueada" ? "trilho-fundo" : "barra-acento shadow-[var(--acento-brilho)]"
         }`}
       >
         {s.estado === "concluida" && (
@@ -111,15 +111,15 @@ function LinhaSemana({ semana: s }: { semana: SemanaDoModulo }) {
     </>
   );
 
-  const base = "flex items-center gap-3.5 rounded-xl border bg-surface px-3.5 py-3";
+  const base = "flex items-center gap-3.5 px-3.5 py-3.5";
 
   if (s.estado === "atual") {
     return (
-      <div className={`${base} border-accent`}>
+      <div className={`${base} cartao cartao-ativo`}>
         {conteudo}
         <Link
           href={href}
-          className="flex h-10 shrink-0 items-center rounded-[10px] bg-accent px-3.5 text-[13px] font-bold text-on-accent"
+          className="flex h-10 shrink-0 items-center rounded-xl botao-primario px-3.5 text-[13px] font-bold text-on-accent"
         >
           Continuar
         </Link>
@@ -128,10 +128,10 @@ function LinhaSemana({ semana: s }: { semana: SemanaDoModulo }) {
   }
   if (s.estado === "concluida") {
     return (
-      <Link href={href} className={`${base} border-line`} aria-label={`Semana ${s.semana}: ${s.licao.titulo}, concluída. Abrir para consultar`}>
+      <Link href={href} className={`${base} cartao pressionavel`} aria-label={`Semana ${s.semana}: ${s.licao.titulo}, concluída. Abrir para consultar`}>
         {conteudo}
       </Link>
     );
   }
-  return <div className={`${base} border-line opacity-70`}>{conteudo}</div>;
+  return <div className={`${base} cartao-vago opacity-80`}>{conteudo}</div>;
 }

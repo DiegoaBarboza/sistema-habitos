@@ -39,21 +39,22 @@ export default async function Hoje() {
         <Link
           href="/perfil"
           aria-label="Perfil"
-          className="flex size-11 items-center justify-center rounded-xl border border-line bg-surface text-sm font-semibold"
+          className="pressionavel rounded-2xl p-[2px] shadow-[var(--acento-brilho)]"
+          style={{ background: "var(--acento-grad)" }}
         >
-          {iniciais(h.nome, email)}
+          <span className="flex size-11 items-center justify-center rounded-[14px] bg-surface text-sm font-semibold">
+            {iniciais(h.nome, email)}
+          </span>
         </Link>
       </div>
 
-      {frase && <FraseCartao {...frase} />}
-
       {!h.temHabitos ? (
-        <div className="flex flex-col gap-3 rounded-xl border border-dashed border-line p-5">
+        <div className="flex flex-col gap-3 cartao-vago p-5">
           <p className="text-[15px] leading-normal">Seu check-in começa na semana 2. Primeiro, conclua o inventário.</p>
           {h.licao && (
             <Link
               href={`/licao/${h.licao.id}`}
-              className="flex h-12 items-center justify-center rounded-xl bg-accent text-[15px] font-bold text-on-accent"
+              className="flex h-12 items-center justify-center rounded-2xl botao-primario text-[15px] font-bold text-on-accent"
             >
               {h.licao.titulo}
             </Link>
@@ -61,13 +62,15 @@ export default async function Hoje() {
         </div>
       ) : (
         <>
+          <CheckinLista hoje={h.dia} ontem={h.ontem} cartoesHoje={h.cartoesHoje} cartoesOntem={h.cartoesOntem} />
+          <AjustesPendentes ajustes={h.ajustesPendentes} />
           <div className="grid grid-cols-3 gap-2">
             <Indicador rotulo="HOJE" valor={`${h.indicadores.hoje.feitos}/${h.indicadores.hoje.previstos}`} />
             <Indicador rotulo="ADESÃO SEM." valor={pct(h.indicadores.adesaoSemana)} destaque />
             <Indicador rotulo="SEM FALHA 2X" valor={`${h.indicadores.semFalha2x}d`} />
           </div>
 
-          <div className="flex flex-col gap-2 rounded-xl border border-line bg-surface px-3.5 pt-3.5 pb-2.5">
+          <div className="flex flex-col gap-2.5 cartao px-4 pt-4 pb-3">
             <div className="flex justify-between font-mono text-[10px] text-text-2">
               <span className="tracking-[0.06em]">ESTA SEMANA</span>
               <span>meta {META_ADESAO * 100}%</span>
@@ -88,10 +91,10 @@ export default async function Hoje() {
               {h.semana.map((s) => (
                 <div key={s.dia} className="flex h-full flex-1 flex-col justify-end">
                   {s.taxa === null ? (
-                    <div className="h-1 rounded-sm bg-track" />
+                    <div className="trilho-fundo h-1.5 rounded-full" />
                   ) : (
                     <div
-                      className={`rounded-t-[3px] ${s.hoje ? "bg-text" : "bg-accent"}`}
+                      className={`rounded-[7px] ${s.hoje ? "barra-acento ring-2 ring-accent/40 ring-offset-2 ring-offset-surface" : "bg-accent-mid"}`}
                       style={{ height: Math.max(6, Math.round(s.taxa * ALTURA_GRAFICO)) }}
                     />
                   )}
@@ -100,40 +103,43 @@ export default async function Hoje() {
             </div>
             <div className="flex gap-2" aria-hidden="true">
               {h.semana.map((s, i) => (
-                <span key={s.dia} className={`flex-1 text-center font-mono text-[10px] ${s.hoje ? "text-text" : "text-text-2"}`}>
+                <span key={s.dia} className={`flex-1 text-center font-mono text-[10px] ${s.hoje ? "font-semibold text-accent" : "text-text-2"}`}>
                   {LETRAS_SEMANA[i]}
                 </span>
               ))}
             </div>
           </div>
 
-          <CheckinLista hoje={h.dia} ontem={h.ontem} cartoesHoje={h.cartoesHoje} cartoesOntem={h.cartoesOntem} />
-          <AjustesPendentes ajustes={h.ajustesPendentes} />
         </>
       )}
 
       {h.licao && h.temHabitos && (
-        <Link href={`/licao/${h.licao.id}`} className="flex items-center gap-3.5 rounded-xl bg-accent px-4 py-3.5 text-on-accent">
+        <Link href={`/licao/${h.licao.id}`} className="flex items-center gap-3.5 cartao-acento pressionavel px-4 py-4">
           <span className="flex grow flex-col gap-0.5">
             <span className="font-mono text-[11px] font-semibold tracking-[0.06em]">
               LIÇÃO DA SEMANA · {h.licao.duracao} MIN
             </span>
             <span className="text-base font-bold">{h.licao.titulo}</span>
           </span>
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M5 12h14M13 6l6 6-6 6" />
-          </svg>
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-on-accent/12 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.25)]">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </span>
         </Link>
       )}
+
+      {/* A frase fecha a tela: primeiro o que fazer agora (check-in), depois como está indo, depois o que aprender. */}
+      {frase && <FraseCartao {...frase} />}
     </>
   );
 }
 
 function Indicador({ rotulo, valor, destaque }: { rotulo: string; valor: string; destaque?: boolean }) {
   return (
-    <div className="flex flex-col gap-1 rounded-xl border border-line bg-surface p-3">
+    <div className={`flex flex-col gap-1 cartao p-3.5 ${destaque ? "cartao-ativo" : ""}`}>
       <span className="font-mono text-[10px] tracking-[0.06em] text-text-2">{rotulo}</span>
-      <span className={`font-mono text-[26px] font-semibold ${destaque ? "text-accent" : ""}`}>{valor}</span>
+      <span className={`font-mono text-[26px] font-semibold ${destaque ? "numero-brilho text-accent" : ""}`}>{valor}</span>
     </div>
   );
 }

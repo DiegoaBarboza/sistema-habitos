@@ -44,7 +44,7 @@ export function FormCriarSenha({ email, destino, podePular }: { email: string; d
           autoComplete="new-password"
           value={senha}
           onChange={(e) => setSenha(e.target.value)}
-          className="h-[54px] min-w-0 grow rounded-xl border border-line bg-input px-4 text-base outline-none focus:border-accent"
+          className="h-[54px] min-w-0 grow rounded-2xl campo px-4 text-base outline-none focus:border-accent"
         />
         <button
           type="button"
@@ -63,7 +63,7 @@ export function FormCriarSenha({ email, destino, podePular }: { email: string; d
       <button
         type="submit"
         disabled={salvando}
-        className="h-14 cursor-pointer rounded-xl bg-accent text-base font-bold text-on-accent disabled:opacity-60"
+        className="h-14 cursor-pointer rounded-2xl botao-primario text-base font-bold text-on-accent disabled:opacity-60"
       >
         {salvando ? "Salvando…" : "Salvar e continuar"}
       </button>

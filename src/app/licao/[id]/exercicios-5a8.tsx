@@ -149,7 +149,7 @@ export function ContratoRevisaoFaca({ r, set, ctx, dados30d }: PropsExercicio<Co
                   aria-pressed={rev.decisao === d.valor}
                   onClick={() => mudar({ decisao: d.valor })}
                   className={`h-11 cursor-pointer rounded-[10px] border text-sm font-semibold ${
-                    rev.decisao === d.valor ? "border-accent bg-accent text-on-accent" : "border-line bg-bg text-text"
+                    rev.decisao === d.valor ? "border-transparent botao-primario" : "border-transparent botao-secundario text-text"
                   }`}
                 >
                   {d.rotulo}
